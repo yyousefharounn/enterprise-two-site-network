@@ -52,7 +52,7 @@ Static server addresses (VLAN 50): DHCP-DNS-Server `192.168.10.162`, Web-Server 
 | Topic | Where it is used |
 |---|---|
 | VLANs and 802.1Q trunking | All switches |
-| EtherChannel (LACP) | HQ-Core-SW to HQ-SW2 (see Known Limitations) |
+| EtherChannel (LACP) | HQ-Core-SW to HQ-SW1 (Port-channel 1) and HQ-SW2 (Port-channel 2) |
 | Rapid PVST+ | HQ-Core-SW is the root bridge |
 | SVI inter-VLAN routing | HQ-Core-SW |
 | Router-on-a-Stick | Branch-Router `Gig0/1.40` |
@@ -109,11 +109,13 @@ Real problems found and fixed during the build (missing sub-interface, DHCP bloc
 
 - DHCP Snooping is enabled on Branch-SW only. On HQ-SW1 and HQ-SW2 it blocked legitimate DHCP replies in Packet Tracer, so it was disabled there. In a real network it would stay on with the uplinks trusted.
 - Packet Tracer ISP has no real internet. A loopback `8.8.8.8` on ISP-Router simulates it.
-- Traffic between HQ and Branch is also translated by NAT. A production design would exclude it with a deny rule in the NAT ACL.
+- NAT uses named ACLs (`NAT-HQ`, `NAT-BR`) that exclude HQ to Branch traffic, so only internet traffic is translated. Without this exclusion, the DHCP relay replies to the Branch were broken.
 - Mail uses the domain `company.com` because the Packet Tracer mail client rejected `company.local`. Web uses `www.company.local`.
 
 ## Author
 
 Youssef Ahmed Abdulaziz Haroun
+
 Computer and Communications Engineering, Mansoura National University
+
 [LinkedIn](https://linkedin.com/in/yossef-haroun) | [GitHub](https://github.com/yyousefharounn)
