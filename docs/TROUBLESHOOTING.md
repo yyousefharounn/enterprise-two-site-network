@@ -30,6 +30,14 @@ Problems found while building the network, how each was isolated, and how it was
 - **Root cause:** The Packet Tracer mail client did not accept the `.local` domain.
 - **Fix:** Changed the mail domain to `company.com`, updated the DNS record to `mail.company.com`, and the mail settings on both PCs.
 
+## 6. Branch DHCP broke after adding NAT
+
+- **Symptom:** Branch PCs that had received addresses earlier got no DHCP at all after Stage 6 (PAT).
+- **Investigation:** DHCP worked before NAT was added, so the change was the cause, not the Branch switch.
+- **Root cause:** The NAT ACL matched all private traffic, so replies from the HQ server to the Branch were translated and the relay exchange failed.
+- **Fix:** Replaced the NAT ACL with named extended ACLs that deny HQ to Branch traffic and permit everything else, on both routers, then cleared the NAT table.
+- **Lesson:** NAT should only translate traffic leaving for the internet. After adding a feature, retest the older ones.
+
 ## 5. DHCP gave unexpected addresses
 
 - **Symptom:** PCs received `.22`, `.23` instead of `.10`, `.11`.
