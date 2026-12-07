@@ -91,7 +91,7 @@ Static server addresses (VLAN 50): DHCP-DNS-Server `192.168.10.162`, Web-Server 
 
 ## How to Use
 
-1. Install Cisco Packet Tracer (version used: add your version here).
+1. Install Cisco Packet Tracer (version used: 9.0.1).
 2. Open `project/Enterprise-Network.pkt`.
 3. Lab login for all network devices: user `admin`, password `Admin@123`, enable secret `Cisco@123`. These are lab-only credentials.
 4. SSH example from a PC command prompt: `ssh -l admin 192.168.10.1`.
