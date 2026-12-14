@@ -47,6 +47,21 @@ Static server addresses (VLAN 50): DHCP-DNS-Server `192.168.10.162`, Web-Server 
 | HQ-AP / Branch-AP | AccessPoint-PT | Wi-Fi (HQ-WiFi, Branch-WiFi) |
 | 3 servers | Server-PT | DHCP and DNS, Web, Mail |
 
+### Device names in the Packet Tracer file
+
+The documentation uses descriptive names. Inside the `.pkt` file some devices still show Packet Tracer's default display names (their CLI hostnames match the documentation).
+
+| Documentation name | Display name in Packet Tracer |
+|---|---|
+| DHCP-DNS-Server | Server1 |
+| Web-Server | Server2 |
+| Mail-Server | Server3 |
+| PC-Sales-1 / PC-Admin-1 | PC0 / PC1 |
+| PC-Sales-2 / PC-IT-1 | PC2 / PC3 |
+| PC-Branch-1 / PC-Branch-2 | PC4 / PC5 |
+| HQ laptop / Branch laptop | Laptop0 / Laptop1 |
+| ISP-Router | Router3 |
+
 ## Technologies Used
 
 | Topic | Where it is used |
@@ -100,6 +115,38 @@ Static server addresses (VLAN 50): DHCP-DNS-Server `192.168.10.162`, Web-Server 
 ## Verification
 
 Every feature has a test with a command and an expected result in [docs/TEST-PLAN.md](docs/TEST-PLAN.md), with screenshot evidence in `images/screenshots/`.
+
+## Screenshots
+
+A selection of the evidence. All 27 tests with screenshots are in [docs/TEST-PLAN.md](docs/TEST-PLAN.md), and the full set is in `images/screenshots/`.
+
+**DHCP pools on the central server (used by HQ and, through relay, by the Branch)**
+
+![DHCP pools](images/screenshots/DHCP-Pools.png)
+
+**DNS records**
+
+![DNS records](images/screenshots/DNS-Records.png)
+
+**Mail server users**
+
+![Mail users](images/screenshots/Email-Users.png)
+
+**Web server page**
+
+![Web page](images/screenshots/HTTP%20Page.png)
+
+**OSPF neighbors on the ISP router (T11)**
+
+![OSPF neighbors](images/screenshots/T11-ospf-neighbors.png)
+
+**ACL hit counters on the core switch (T25)**
+
+![ACL counters](images/screenshots/T25-acl-counters.png)
+
+**Simulation mode packet path (T27)**
+
+![Simulation mode](images/screenshots/T27-simulation.png)
 
 ## Challenges and Troubleshooting
 
