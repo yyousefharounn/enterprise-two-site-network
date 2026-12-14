@@ -5,6 +5,7 @@ A complete, fully configured enterprise network lab built in Cisco Packet Tracer
 Built as a Computer Networks 1 college project, aligned with CCNA topics.
 
 ![Topology](images/topology.png)
+<img width="1917" height="1020" alt="Enterprise-Network" src="https://github.com/user-attachments/assets/2b364381-fdd9-420a-a5fd-2a6195938b88" />
 
 ## Highlights
 
