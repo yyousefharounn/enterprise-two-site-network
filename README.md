@@ -101,7 +101,6 @@ The documentation uses descriptive names. Inside the `.pkt` file some devices st
 |   |-- TEST-PLAN.md
 |   `-- TROUBLESHOOTING.md
 `-- images/
-    |-- topology.png
     `-- screenshots/
 ```
 
