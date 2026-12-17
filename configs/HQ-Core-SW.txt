@@ -175,6 +175,7 @@ ip access-list extended SALES-IN
  deny ip 192.168.10.0 0.0.0.63 192.168.10.96 0.0.0.31
  permit ip any any
 ip access-list extended WAN-IN
+ permit icmp any 192.168.10.64 0.0.0.31 echo-reply
  deny ip host 10.0.0.6 192.168.10.64 0.0.0.31
  deny ip 192.168.10.128 0.0.0.31 192.168.10.64 0.0.0.31
  permit ip any any
