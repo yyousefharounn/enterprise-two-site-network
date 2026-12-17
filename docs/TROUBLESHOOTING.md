@@ -6,9 +6,9 @@ Problems found while building the network, how each was isolated, and how it was
 
 - **Symptom:** Branch PCs with a static IP could not ping `192.168.10.129`.
 - **Investigation:** `show ip interface brief` on Branch-Router showed no `GigabitEthernet0/1.40`.
-- **Root cause:** The sub-interface configuration was never applied. A long pasted block was partly dropped by the CLI.
+- **Root cause:** The sub-interface commands were entered as one multi-line block, and the CLI dropped part of it before the sub-interface was created, so the later lines never applied.
 - **Fix:** Typed the commands line by line, checking the prompt changed to `(config-subif)#`, then added `encapsulation dot1Q 40`, the IP address and `ip helper-address`.
-- **Lesson:** Always verify with a show command after pasting a large block.
+- **Lesson:** When entering many lines at once, verify with `show ip interface brief` and `show running-config` right after.
 
 ## 2. DHCP requests failed on the HQ access switches
 
